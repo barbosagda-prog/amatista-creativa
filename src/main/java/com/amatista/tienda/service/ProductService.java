@@ -23,4 +23,7 @@ public class ProductService {
                         LinkedHashMap::new,
                         Collectors.toList()));
     }
+    public List<Product> listActive() {
+        return repository.findByActiveTrueOrderByPositionAsc();
+    }
 }

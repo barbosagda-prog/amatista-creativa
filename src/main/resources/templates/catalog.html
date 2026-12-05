@@ -33,69 +33,12 @@
     </div>
 </section>
 
-<nav class="chips" aria-label="Categorías">
-    <button type="button" class="chip active" data-cat="all">Todos</button>
-    <button type="button" class="chip" th:each="entry : ${grouped}"
-            th:data-cat="${entry.key}" th:text="${entry.key}">Categoría</button>
-</nav>
+<!-- Los chips y el catálogo los dibuja app.js con los datos de GET /api/products -->
+<nav id="filtros" class="chips" aria-label="Categorías"></nav>
 
 <main id="catalogo" class="catalog">
-    <section class="category-section" th:each="entry : ${grouped}" th:attr="data-cat=${entry.key}">
-        <h2 class="section-title" th:text="${entry.key}">Categoría</h2>
-
-        <div class="grid">
-            <article class="card product" th:each="p : ${entry.value}"
-                     th:attr="data-id=${p.id},data-nombre=${p.name},data-precio=${p.priceUnit}">
-
-                <div class="card-media">
-                    <span class="ph" aria-hidden="true">✦</span>
-                    <img th:if="${p.imageUrl != null}" th:src="@{${p.imageUrl}}" th:alt="${p.name}"
-                         loading="lazy" onerror="this.remove()">
-                </div>
-
-                <div class="card-body">
-                    <h3 th:text="${p.name}">Nombre</h3>
-                    <p class="desc" th:if="${p.description != null}" th:text="${p.description}">Descripción</p>
-
-                    <div class="prices">
-                        <span class="price" th:text="'$' + ${#numbers.formatInteger(p.priceUnit, 0, 'POINT')}">$0</span>
-                        <span class="price-note" th:text="${p.priceWholesale != null} ? 'unidad' : ''"></span>
-                    </div>
-                    <p class="price-w" th:if="${p.priceWholesale != null}"
-                       th:text="'Por mayor: $' + ${#numbers.formatInteger(p.priceWholesale, 0, 'POINT')}">Por mayor</p>
-
-                    <div class="swatches" th:if="${p.colors != null and !p.colors.isEmpty()}">
-                        <span class="opt-label">Color: <strong class="color-name">elige uno</strong></span>
-                        <div class="swatch-list">
-                            <button type="button" class="swatch" aria-pressed="false"
-                                    th:each="c : ${p.colors}"
-                                    th:title="${c}"
-                                    th:attr="aria-label=${c},data-color=${c}"
-                                    th:style="'background:' + ${colorHex.getOrDefault(c, '#cccccc')}"></button>
-                        </div>
-                    </div>
-
-                    <div class="shapes" th:if="${p.shapes != null and !p.shapes.isEmpty()}">
-                        <span class="shape" th:each="s : ${p.shapes}" th:text="${s}">Forma</span>
-                    </div>
-
-                    <div class="sizes" th:if="${p.sizes != null and !p.sizes.isEmpty()}">
-                        <span class="sizes-label">Talla:</span>
-                        <button type="button" class="size-btn" aria-pressed="false"
-                                th:each="s : ${p.sizes}" th:text="${s}">M</button>
-                    </div>
-
-                    <p class="opt-msg" hidden></p>
-
-                    <div class="card-actions">
-                        <button type="button" class="btn-buy add-btn">Agregar al carrito</button>
-                        <a class="btn-wa order-btn" target="_blank" rel="noopener"
-                           th:href="'https://wa.me/' + ${whatsapp}">Pedir por WhatsApp</a>
-                    </div>
-                </div>
-            </article>
-        </div>
-    </section>
+    <p id="estado-catalogo" class="empty" role="status" aria-live="polite">Cargando productos…</p>
+    <div id="productos"></div>
 </main>
 
 <div id="overlay" hidden></div>

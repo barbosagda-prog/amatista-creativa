@@ -7,6 +7,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
+
 @Configuration
 public class SecurityConfig {
 
@@ -18,6 +19,7 @@ public class SecurityConfig {
     @Bean
     SecurityFilterChain filter(HttpSecurity http) throws Exception {
         http
+                .csrf(c -> c.ignoringRequestMatchers("/api/**"))
                 .authorizeHttpRequests(a -> a
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .anyRequest().permitAll())
